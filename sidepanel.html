@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Search & GEO Inspector</title>
+  <link rel="stylesheet" href="sidepanel.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <span class="badge">GEO</span>
+      <div>
+        <h1>AI Search Inspector</h1>
+        <p id="current-url" class="url-subtitle">Scanning active tab...</p>
+      </div>
+    </div>
+    <button id="refresh-btn" class="icon-btn" title="Re-scan Active Page">↻</button>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab-btn active" data-tab="entities">Entities & Facts</button>
+    <button class="tab-btn" data-tab="crawlers">AI Bots & llms.txt</button>
+    <button class="tab-btn" data-tab="aio">AI Overview SERP</button>
+  </nav>
+
+  <main class="content">
+    <!-- TAB 1: CITATION & ENTITY EXTRACTOR -->
+    <section id="tab-entities" class="tab-panel active">
+      <div class="score-card">
+        <div class="score-ring" id="geo-score">--</div>
+        <div class="score-meta">
+          <h2>LLM Citability Score</h2>
+          <p id="score-summary">Measures extractable stats, definitions, and schema entity links.</p>
+          <label class="toggle-row">
+            <input type="checkbox" id="toggle-highlights" />
+            <span>Highlight stats & facts on page</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Missing Entity Connections (Schema Graph)</h3>
+        <ul id="schema-flags" class="flag-list"></ul>
+        <div id="schema-types" class="pill-group"></div>
+      </div>
+
+      <div class="card">
+        <h3>Top Detected Entities</h3>
+        <div id="entities-list" class="pill-group"></div>
+      </div>
+
+      <div class="card">
+        <h3>LLM-Citable Statistics & Data Points (<span id="stats-count">0</span>)</h3>
+        <div id="stats-list" class="item-list"></div>
+      </div>
+
+      <div class="card">
+        <h3>Extractable Definition Statements</h3>
+        <div id="facts-list" class="item-list"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: AI CRAWLER & LLMS.TXT VALIDATOR -->
+    <section id="tab-crawlers" class="tab-panel">
+      <div class="card">
+        <div class="card-header-row">
+          <h3>llms.txt Validation</h3>
+          <span id="llms-status-badge" class="status-pill">Checking...</span>
+        </div>
+        <p id="llms-details" class="muted-text"></p>
+        <pre id="llms-preview" class="code-box hidden"></pre>
+      </div>
+
+      <div class="card">
+        <div class="card-header-row">
+          <h3>AI Crawler Access (robots.txt)</h3>
+          <span id="robots-status-badge" class="status-pill">Checking...</span>
+        </div>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>AI Bot</th>
+              <th>Platform</th>
+              <th>Access</th>
+            </tr>
+          </thead>
+          <tbody id="ai-bots-table"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 3: AI OVERVIEW SERP SCRAPER -->
+    <section id="tab-aio" class="tab-panel">
+      <div id="aio-non-serp" class="empty-state">
+        <p>Open a <strong>Google Search</strong> results page with an AI Overview to extract citations, brand mentions, and citation order.</p>
+      </div>
+
+      <div id="aio-results" class="hidden">
+        <div class="card">
+          <div class="card-header-row">
+            <div>
+              <h3>Query: <span id="aio-query" class="accent-text"></span></h3>
+              <p class="muted-text"><span id="aio-citation-count">0</span> Cited Sources Found</p>
+            </div>
+            <button id="export-csv-btn" class="primary-btn">Export CSV</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Brand & Entity Mentions in AIO</h3>
+          <div id="aio-brands" class="pill-group"></div>
+        </div>
+
+        <div class="card">
+          <h3>Citation Order & Sources</h3>
+          <div id="aio-citations-list" class="item-list"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <span>Built by <strong>MD. Daud Sumon</strong></span>
+    <div class="footer-links">
+      <a href="https://github.com/daudsumon/ai-seo-inspector" target="_blank">GitHub</a>
+      <span>•</span>
+      <a href="https://www.facebook.com/md.daudsumon/" target="_blank">Facebook</a>
+      <span>•</span>
+      <a href="mailto:md.daudsumon@gmail.com">Email</a>
+    </div>
+  </footer>
+
+  <script src="sidepanel.js"></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+.geo-highlight-stat {
+  background-color: rgba(16, 185, 129, 0.22) !important;
+  border-bottom: 2px solid #10b981 !important;
+  border-radius: 2px;
+  padding: 0 2px;
+}
+
+.geo-highlight-entity {
+  background-color: rgba(99, 102, 241, 0.18) !important;
+  border-bottom: 2px dashed #6366f1 !important;
+  border-radius: 2px;
+  padding: 0 2px;
+}
+
+.geo-highlight-fact {
+  background-color: rgba(245, 158, 11, 0.2) !important;
+  border-left: 3px solid #f59e0b !important;
+  padding-left: 6px !important;
+}

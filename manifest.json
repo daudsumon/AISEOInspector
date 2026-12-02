@@ -1,0 +1,46 @@
+{
+  "manifest_version": 3,
+  "name": "AI Search & GEO Inspector",
+  "version": "1.0.0",
+  "description": "Audit AI search visibility, extract LLM-ready entities/stats, validate robots.txt & llms.txt for AI crawlers, and scrape Google AI Overviews.",
+  "author": "MD. Daud Sumon <md.daudsumon@gmail.com>",
+  "homepage_url": "https://github.com/daudsumon/ai-seo-inspector",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "sidePanel",
+    "tabs"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Open AI Search & GEO Inspector",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}
